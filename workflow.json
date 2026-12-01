@@ -1,0 +1,246 @@
+[
+  {
+    "updatedAt": "2026-12-01T13:23:37.246Z",
+    "createdAt": "2026-12-01T07:34:31.349Z",
+    "id": "Lck6Hkdq7Dem02Fv",
+    "name": "Customer Feedback Review",
+    "description": null,
+    "active": false,
+    "isArchived": false,
+    "nodes": [
+      {
+        "parameters": {
+          "formTitle": "Customer Feedback Form",
+          "formDescription": "Users should describe their experience with our products through the form. We review each one and improve our services just the way you want :)",
+          "formFields": {
+            "values": [
+              {
+                "fieldLabel": "Full name",
+                "placeholder": "Full name"
+              },
+              {
+                "fieldLabel": "Email",
+                "fieldType": "email",
+                "placeholder": "Email address"
+              },
+              {
+                "fieldLabel": "Rating out of 5",
+                "fieldType": "radio",
+                "fieldOptions": {
+                  "values": [
+                    {
+                      "option": "1"
+                    },
+                    {
+                      "option": "2"
+                    },
+                    {
+                      "option": "3"
+                    },
+                    {
+                      "option": "4"
+                    },
+                    {
+                      "option": "5"
+                    }
+                  ]
+                }
+              },
+              {
+                "fieldLabel": "Feedback",
+                "fieldType": "textarea",
+                "placeholder": "Your feedback"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.formTrigger",
+        "typeVersion": 2.6,
+        "position": [
+          0,
+          0
+        ],
+        "id": "3357d6a3-d912-4690-9487-73cc940d2712",
+        "name": "Get customer feedback",
+        "webhookId": "4c5593df-e24e-4450-8936-7470fe995442"
+      },
+      {
+        "parameters": {
+          "operation": "append",
+          "documentId": {
+            "__rl": true,
+            "value": "1n3G-lK0afRMnBjXVFaht25jWT8_CfbWB-matszo93Fc",
+            "mode": "list",
+            "cachedResultName": "xyz sheets",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1n3G-lK0afRMnBjXVFaht25jWT8_CfbWB-matszo93Fc/edit?usp=drivesdk"
+          },
+          "sheetName": {
+            "__rl": true,
+            "value": "gid=0",
+            "mode": "list",
+            "cachedResultName": "Customer Feedbacks",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1n3G-lK0afRMnBjXVFaht25jWT8_CfbWB-matszo93Fc/edit#gid=0"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "Name": "={{ $json[\"Full name\"] }}",
+              "Email": "={{ $json.Email }}",
+              "Rating": "={{ $json[\"Rating out of 5\"] }}",
+              "Feedback": "={{ $json.Feedback }}"
+            },
+            "matchingColumns": [],
+            "schema": [
+              {
+                "id": "Name",
+                "displayName": "Name",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              },
+              {
+                "id": "Email",
+                "displayName": "Email",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              },
+              {
+                "id": "Rating",
+                "displayName": "Rating",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              },
+              {
+                "id": "Feedback",
+                "displayName": "Feedback",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.googleSheets",
+        "typeVersion": 4.7,
+        "position": [
+          224,
+          0
+        ],
+        "id": "813216bd-a7f0-44b0-b0b5-036b6bc37e33",
+        "name": "Document it",
+        "credentials": {
+          "googleSheetsOAuth2Api": {
+            "id": "uUElyDSSYCZou5pW",
+            "name": "Google Sheets account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "chatId": "1283012817",
+          "text": "=New feedback from *{{ $json.Name }}*\nRating: {{ $json.Rating }}/5 ⭐",
+          "additionalFields": {
+            "parse_mode": "Markdown"
+          }
+        },
+        "type": "n8n-nodes-base.telegram",
+        "typeVersion": 1.2,
+        "position": [
+          448,
+          0
+        ],
+        "id": "27a3f235-1794-401b-9d7a-3d0648356366",
+        "name": "Send a notification",
+        "webhookId": "a1f8bab0-f60e-4f80-a122-6b6b7a647e53",
+        "credentials": {
+          "telegramApi": {
+            "id": "ohvbVtBRSbvZDd52",
+            "name": "Telegram account"
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Get customer feedback": {
+        "main": [
+          [
+            {
+              "node": "Document it",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Document it": {
+        "main": [
+          [
+            {
+              "node": "Send a notification",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1",
+      "binaryMode": "separate"
+    },
+    "staticData": null,
+    "meta": {
+      "templateCredsSetupCompleted": true
+    },
+    "nodeGroups": [],
+    "pinData": {},
+    "versionId": "281c7f0e-ac6f-4c9c-9485-a3e997531ab5",
+    "activeVersionId": null,
+    "versionCounter": 107,
+    "triggerCount": 0,
+    "sourceWorkflowId": null,
+    "tags": [],
+    "shared": [
+      {
+        "updatedAt": "2026-12-01T07:34:31.365Z",
+        "createdAt": "2026-12-01T07:34:31.365Z",
+        "role": "workflow:owner",
+        "workflowId": "Lck6Hkdq7Dem02Fv",
+        "projectId": "od2aMk8b7tbYi7j3",
+        "project": {
+          "updatedAt": "2026-11-27T11:41:20.006Z",
+          "createdAt": "2026-11-27T11:38:53.090Z",
+          "id": "od2aMk8b7tbYi7j3",
+          "name": "Abubakar Abdulkadir <aeexxhassan@gmail.com>",
+          "type": "personal",
+          "icon": null,
+          "description": null,
+          "customTelemetryTags": [],
+          "creatorId": "3cf83fb1-a932-4b4f-8ef0-25770855c284"
+        }
+      }
+    ],
+    "versionMetadata": {
+      "name": null,
+      "description": null
+    }
+  }
+]
